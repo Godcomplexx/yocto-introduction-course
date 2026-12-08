@@ -1,0 +1,9 @@
+# Run in Bash from hello-shared with the Bootlin toolchain installed.
+set -e
+export PATH="$HOME/toolchains/aarch64--glibc--stable-2024.05-1/bin:$PATH"
+export CROSS_COMPILE=aarch64-linux-
+make clean
+make
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -dW hello libmessage.so
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello libmessage.so
