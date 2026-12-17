@@ -74,4 +74,31 @@ bcmgenet: PHY startup failed: -110
 ethernet@7d580000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
 bcmgenet: PHY startup failed: -110
 Could not start ethernet@7d580000
+U-Boot> version
+U-Boot 2026.07 (Dec 16 2026 - 20:50:29 +0400)
+
+aarch64-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0
+GNU ld (GNU Binutils) 2.41
+U-Boot> mmc list
+mmc@7e300000: 0
+mmc@7e340000: 1 (SD)
+U-Boot> fatls mmc 1:1
+            overlays/
+   937824   u-boot.bin
+    40888   bcm2711-rpi-4-b.dtb
+  2235008   start4.elf
+     5366   fixup4.dat
+       65   config.txt
+
+5 file(s), 1 dir(s)
+
+U-Boot> part list mmc 1
+
+Partition Map for mmc device 1  --   Partition Type: DOS
+
+Part	Start Sector	Num Sectors	UUID		Type
+  1	2048      	122136576 	7086aaa5-01	0c
+U-Boot> printenv kernel_addr_r fdt_addr_r
+kernel_addr_r=0x00080000
+fdt_addr_r=0x05600000
 U-Boot> 

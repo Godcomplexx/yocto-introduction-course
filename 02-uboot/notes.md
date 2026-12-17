@@ -12,3 +12,5 @@
 I captured the UART output at 115200 baud in [serial.log](serial.log). The board reported `RPI 4 Model B` and 3.9 GiB of RAM. The boot banner matched my binary exactly, including the build timestamp `U-Boot 2026.07 (Dec 16 2026 - 20:50:29 +0400)`.
 
 The first boot was interrupted during Ethernet negotiation. On the second boot, I let the autoboot countdown expire. The SD card contained only the files needed to start U-Boot. After the EFI boot attempt failed and four Ethernet attempts timed out, the serial console reached the `U-Boot>` prompt.
+
+At the prompt, `version` confirmed U-Boot 2026.07 and GCC 13.3.0. The `mmc list` command identified the SD card as device 1, which explains why checks on `mmc 0` failed. I used `fatls mmc 1:1` to verify that U-Boot could read the boot files, then checked the partition layout with `part list mmc 1`.
